@@ -44,6 +44,10 @@ public final class Smelting {
         return material.isBlock() && RESULTS.containsKey(material);
     }
 
+    public static boolean isSameOre(final Material first, final Material second) {
+        return isOre(first) && isOre(second) && RESULTS.get(first) == RESULTS.get(second);
+    }
+
     public static @Nullable Material smelt(final Material material) {
         return RESULTS.get(material);
     }

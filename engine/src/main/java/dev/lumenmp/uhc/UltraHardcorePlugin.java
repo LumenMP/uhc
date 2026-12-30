@@ -12,6 +12,7 @@ import dev.lumenmp.uhc.scenario.ScenarioServiceImpl;
 import dev.lumenmp.uhc.scenario.defaults.CutCleanScenario;
 import dev.lumenmp.uhc.scenario.defaults.NoFallScenario;
 import dev.lumenmp.uhc.scenario.defaults.TimberScenario;
+import dev.lumenmp.uhc.scenario.defaults.VeinMinerScenario;
 import dev.lumenmp.uhc.whitelist.WhitelistServiceImpl;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -27,6 +28,7 @@ public final class UltraHardcorePlugin extends JavaPlugin {
         scenarioService.registerScenario(new CutCleanScenario());
         scenarioService.registerScenario(new NoFallScenario());
         scenarioService.registerScenario(new TimberScenario(this));
+        scenarioService.registerScenario(new VeinMinerScenario(this));
         final var ultraHardcore = new UltraHardcoreImpl(
                 eventService,
                 paperEngine.lampBuilder(this).build(),
