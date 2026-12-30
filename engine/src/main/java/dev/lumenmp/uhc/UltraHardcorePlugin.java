@@ -10,6 +10,7 @@ import dev.lumenmp.uhc.item.ConfigurationItem;
 import dev.lumenmp.uhc.listener.AccessListener;
 import dev.lumenmp.uhc.scenario.ScenarioServiceImpl;
 import dev.lumenmp.uhc.scenario.defaults.CutCleanScenario;
+import dev.lumenmp.uhc.scenario.defaults.HasteyBoysScenario;
 import dev.lumenmp.uhc.scenario.defaults.NoFallScenario;
 import dev.lumenmp.uhc.scenario.defaults.TimberScenario;
 import dev.lumenmp.uhc.scenario.defaults.VeinMinerScenario;
@@ -26,6 +27,7 @@ public final class UltraHardcorePlugin extends JavaPlugin {
         final EventService eventService = paperEngine.eventService(this);
         final var scenarioService = new ScenarioServiceImpl(eventService);
         scenarioService.registerScenario(new CutCleanScenario());
+        scenarioService.registerScenario(new HasteyBoysScenario());
         scenarioService.registerScenario(new NoFallScenario());
         scenarioService.registerScenario(new TimberScenario(this));
         scenarioService.registerScenario(new VeinMinerScenario(this));
