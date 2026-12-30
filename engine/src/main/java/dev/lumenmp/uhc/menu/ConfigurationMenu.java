@@ -79,7 +79,7 @@ public final class ConfigurationMenu {
     private Item teamsItem() {
         return Item.builder()
                 .setItemProvider(MenuIcons.icon(this.player, Material.RED_BANNER, KEY.append("teams")))
-                .addClickHandler(_ -> new TeamSettingsMenu(this.player, this.game.match(), this::open).open())
+                .addClickHandler(_ -> new TeamSettingsMenu(this.player, this.game, this::open).open())
                 .build();
     }
 

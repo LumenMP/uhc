@@ -4,13 +4,14 @@ import dev.kurai.i18n4j.TranslationKey;
 import dev.lumenmp.game.match.Match;
 import dev.lumenmp.game.phase.JoinResult;
 import dev.lumenmp.game.team.TeamDisplay;
+import dev.lumenmp.game.team.TeamDisplayService;
 import dev.lumenmp.game.team.TeamService;
 import dev.lumenmp.game.team.TeamSettings;
 import dev.lumenmp.paper.menu.MenuButtons;
 import dev.lumenmp.paper.player.LumenPlayer;
+import dev.lumenmp.uhc.UltraHardcoreGame;
 import dev.lumenmp.uhc.UltraHardcoreTranslationKeys;
 import dev.lumenmp.uhc.menu.MenuIcons;
-import dev.lumenmp.uhc.team.TeamDisplays;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.event.inventory.ClickType;
@@ -32,12 +33,14 @@ public final class TeamSettingsMenu {
     private final LumenPlayer player;
     private final Match match;
     private final TeamService teamService;
+    private final TeamDisplayService teamDisplayService;
     private final Runnable openPreviousMenu;
 
-    public TeamSettingsMenu(final LumenPlayer player, final Match match, final Runnable openPreviousMenu) {
+    public TeamSettingsMenu(final LumenPlayer player, final UltraHardcoreGame game, final Runnable openPreviousMenu) {
         this.player = player;
-        this.match = match;
-        this.teamService = match.teamService();
+        this.match = game.match();
+        this.teamService = this.match.teamService();
+        this.teamDisplayService = game.ultraHardcore().gameEngine().teamDisplayService();
         this.openPreviousMenu = openPreviousMenu;
     }
 
@@ -98,10 +101,13 @@ public final class TeamSettingsMenu {
                         this.player,
                         Material.ENDER_EYE,
                         DISPLAY_KEY,
-                        TeamDisplays.ALL.stream().map(this::displayOption).toArray(Component[]::new)))
+                        this.teamDisplayService.displays().stream()
+                                .map(this::displayOption)
+                                .toArray(Component[]::new)))
                 .addClickHandler((item, _) -> {
                     final TeamSettings settings = this.teamService.settings();
-                    this.teamService.settings(settings.withDisplay(TeamDisplays.next(settings.display())));
+                    final TeamDisplay nextDisplay = this.teamDisplayService.nextDisplay(settings.display());
+                    this.teamService.settings(settings.withDisplay(nextDisplay));
                     item.notifyWindows();
                 })
                 .build();
