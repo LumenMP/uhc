@@ -29,6 +29,5 @@ public final class PvPTimer extends MatchTimer {
     @Override
     public void onEnd(final Match match) {
         this.game.gameWorlds(match).forEach(world -> world.setGameRule(GameRules.PVP, true));
-        match.broadcast(UltraHardcoreTranslationKeys.TIMER_KEY.append(ID).append("end"));
     }
 }
