@@ -4,10 +4,10 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.player.PlayerItemDamageEvent;
 import org.bukkit.plugin.Plugin;
 
 public final class TimberScenario extends ConnectedBlocksScenario {
@@ -28,16 +28,18 @@ public final class TimberScenario extends ConnectedBlocksScenario {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onBreak(final BlockBreakEvent event) {
         final Block block = event.getBlock();
-        if (!isLog(block) || isNearCenter(block)) {
+        if (this.breaking() || !isLog(block) || isNearCenter(block)) {
             return;
         }
 
         this.breakConnected(event.getPlayer(), block, TimberScenario::isLog);
     }
 
-    @Override
-    protected void breakBlock(final Player player, final Block block) {
-        block.breakNaturally(true);
+    @EventHandler(ignoreCancelled = true)
+    public void onToolDamage(final PlayerItemDamageEvent event) {
+        if (this.breaking()) {
+            event.setCancelled(true);
+        }
     }
 
     private static boolean isLog(final Block block) {

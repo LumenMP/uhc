@@ -3,6 +3,7 @@ package dev.lumenmp.uhc.scenario.defaults;
 import dev.lumenmp.game.match.Match;
 import dev.lumenmp.uhc.scenario.Scenario;
 import org.bukkit.GameMode;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
@@ -26,6 +27,8 @@ abstract class ConnectedBlocksScenario extends Scenario implements Listener {
     private final int runPeriodTicks;
     private final Collection<BreakTask> tasks = new ArrayList<>();
 
+    private boolean breaking;
+
     protected ConnectedBlocksScenario(
             final String id, final Plugin plugin, final int maxBlocks, final int runPeriodTicks) {
         super(id);
@@ -40,13 +43,31 @@ abstract class ConnectedBlocksScenario extends Scenario implements Listener {
         this.tasks.clear();
     }
 
-    protected abstract void breakBlock(final Player player, final Block block);
+    protected boolean canBreak(final Player player, final Block block) {
+        return true;
+    }
+
+    protected final boolean breaking() {
+        return this.breaking;
+    }
 
     protected final void breakConnected(final Player player, final Block origin, final Predicate<Block> filter) {
         this.tasks.removeIf(BukkitRunnable::isCancelled);
         final BreakTask task = new BreakTask(player, this.connectedBlocks(origin, filter), filter);
         task.runTaskTimer(this.plugin, 0, this.runPeriodTicks);
         this.tasks.add(task);
+    }
+
+    private void breakBlock(final Player player, final Block block) {
+        final Sound sound = block.getBlockSoundGroup().getBreakSound();
+        this.breaking = true;
+        try {
+            if (player.breakBlock(block)) {
+                player.playSound(block.getLocation(), sound, 1, 1);
+            }
+        } finally {
+            this.breaking = false;
+        }
     }
 
     private Queue<Block> connectedBlocks(final Block origin, final Predicate<Block> filter) {
@@ -91,7 +112,7 @@ abstract class ConnectedBlocksScenario extends Scenario implements Listener {
 
             for (int count = 0; count < BLOCKS_PER_RUN && !this.blocks.isEmpty(); count++) {
                 final Block block = this.blocks.remove();
-                if (this.filter.test(block)) {
+                if (this.filter.test(block) && ConnectedBlocksScenario.this.canBreak(this.player, block)) {
                     ConnectedBlocksScenario.this.breakBlock(this.player, block);
                 }
             }
