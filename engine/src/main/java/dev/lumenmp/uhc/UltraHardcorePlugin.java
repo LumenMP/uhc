@@ -9,6 +9,7 @@ import dev.lumenmp.uhc.command.WhitelistCommand;
 import dev.lumenmp.uhc.item.ConfigurationItem;
 import dev.lumenmp.uhc.listener.AccessListener;
 import dev.lumenmp.uhc.scenario.ScenarioServiceImpl;
+import dev.lumenmp.uhc.scenario.defaults.CutCleanScenario;
 import dev.lumenmp.uhc.scenario.defaults.NoFallScenario;
 import dev.lumenmp.uhc.whitelist.WhitelistServiceImpl;
 import org.bukkit.plugin.ServicePriority;
@@ -22,6 +23,7 @@ public final class UltraHardcorePlugin extends JavaPlugin {
         final LumenEngine paperEngine = gameEngine.paperEngine();
         final EventService eventService = paperEngine.eventService(this);
         final var scenarioService = new ScenarioServiceImpl(eventService);
+        scenarioService.registerScenario(new CutCleanScenario());
         scenarioService.registerScenario(new NoFallScenario());
         final var ultraHardcore = new UltraHardcoreImpl(
                 eventService,
