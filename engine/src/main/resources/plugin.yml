@@ -1,0 +1,6 @@
+name: UHC-Engine
+version: "${version}"
+main: dev.lumenmp.uhc.UltraHardcorePlugin
+api-version: "26.3"
+author: kurai
+depend: [Game-Engine]
