@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -26,6 +27,14 @@ public final class InstantInventoryScenario extends Scenario implements Listener
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onDrop(final BlockDropItemEvent event) {
         event.getItems().removeIf(item -> storeEntirely(event.getPlayer(), item));
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onBreak(final BlockBreakEvent event) {
+        if (event.getExpToDrop() > 0) {
+            event.getPlayer().giveExp(event.getExpToDrop(), true);
+            event.setExpToDrop(0);
+        }
     }
 
     private static boolean storeEntirely(final Player player, final Item item) {

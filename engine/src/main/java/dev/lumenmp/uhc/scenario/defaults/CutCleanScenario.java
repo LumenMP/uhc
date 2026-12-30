@@ -2,13 +2,14 @@ package dev.lumenmp.uhc.scenario.defaults;
 
 import dev.lumenmp.uhc.scenario.Scenario;
 import dev.lumenmp.uhc.util.Smelting;
-import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Animals;
-import org.bukkit.entity.ExperienceOrb;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
@@ -30,23 +31,26 @@ public final class CutCleanScenario extends Scenario implements Listener {
     }
 
     @EventHandler(ignoreCancelled = true)
+    public void onBreak(final BlockBreakEvent event) {
+        final Block block = event.getBlock();
+        if (event.isDropItems() && Smelting.isOre(block.getType()) && dropsSmeltable(block, event.getPlayer())) {
+            final int experience = ThreadLocalRandom.current().nextInt(MIN_ORE_EXPERIENCE, MAX_ORE_EXPERIENCE + 1);
+            event.setExpToDrop(event.getExpToDrop() + experience);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
     public void onDrop(final BlockDropItemEvent event) {
         if (!Smelting.isOre(event.getBlockState().getType())) {
             return;
         }
 
-        boolean oreSmelted = false;
         for (final Item item : event.getItems()) {
             final ItemStack drop = item.getItemStack();
             final Material smelted = Smelting.smelt(drop.getType());
             if (smelted != null) {
                 item.setItemStack(drop.withType(smelted));
-                oreSmelted = true;
             }
-        }
-
-        if (oreSmelted) {
-            this.dropExperience(event.getBlock().getLocation().toCenterLocation());
         }
     }
 
@@ -62,8 +66,8 @@ public final class CutCleanScenario extends Scenario implements Listener {
         });
     }
 
-    private void dropExperience(final Location location) {
-        final int experience = ThreadLocalRandom.current().nextInt(MIN_ORE_EXPERIENCE, MAX_ORE_EXPERIENCE + 1);
-        location.getWorld().spawn(location, ExperienceOrb.class, orb -> orb.setExperience(experience));
+    private static boolean dropsSmeltable(final Block block, final Player player) {
+        return block.getDrops(player.getInventory().getItemInMainHand(), player).stream()
+                .anyMatch(drop -> Smelting.smelt(drop.getType()) != null);
     }
 }
