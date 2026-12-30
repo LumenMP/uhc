@@ -2,11 +2,14 @@ package dev.lumenmp.uhc;
 
 import dev.lumenmp.game.GameEngine;
 import dev.lumenmp.paper.LumenEngine;
+import dev.lumenmp.paper.event.EventService;
 import dev.lumenmp.uhc.command.HostCommand;
 import dev.lumenmp.uhc.command.TeamCommand;
 import dev.lumenmp.uhc.command.WhitelistCommand;
 import dev.lumenmp.uhc.item.ConfigurationItem;
 import dev.lumenmp.uhc.listener.AccessListener;
+import dev.lumenmp.uhc.scenario.ScenarioServiceImpl;
+import dev.lumenmp.uhc.scenario.defaults.NoFallScenario;
 import dev.lumenmp.uhc.whitelist.WhitelistServiceImpl;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -17,16 +20,20 @@ public final class UltraHardcorePlugin extends JavaPlugin {
     public void onEnable() {
         final GameEngine gameEngine = GameEngine.gameEngine();
         final LumenEngine paperEngine = gameEngine.paperEngine();
+        final EventService eventService = paperEngine.eventService(this);
+        final var scenarioService = new ScenarioServiceImpl(eventService);
+        scenarioService.registerScenario(new NoFallScenario());
         final var ultraHardcore = new UltraHardcoreImpl(
-                paperEngine.eventService(this),
+                eventService,
                 paperEngine.lampBuilder(this).build(),
                 gameEngine,
+                scenarioService,
                 new WhitelistServiceImpl());
         this.getServer()
                 .getServicesManager()
                 .register(UltraHardcore.class, ultraHardcore, this, ServicePriority.Normal);
 
-        final var game = new UltraHardcoreGame(this, ultraHardcore);
+        final var game = new UltraHardcoreGame(this, ultraHardcore, scenarioService);
         paperEngine.itemService().registerItem(new ConfigurationItem(game));
         gameEngine.gameService().game(game);
         ultraHardcore.eventService().registerListener(new AccessListener(game, ultraHardcore.whitelistService()));

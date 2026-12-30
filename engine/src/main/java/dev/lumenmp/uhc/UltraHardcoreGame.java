@@ -10,6 +10,7 @@ import dev.lumenmp.paper.LumenEngine;
 import dev.lumenmp.uhc.phase.PlayingPhase;
 import dev.lumenmp.uhc.phase.StartingPhase;
 import dev.lumenmp.uhc.phase.WaitingPhase;
+import dev.lumenmp.uhc.scenario.ScenarioServiceImpl;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -31,11 +32,14 @@ public final class UltraHardcoreGame implements Game {
 
     private final Plugin plugin;
     private final UltraHardcore ultraHardcore;
+    private final ScenarioServiceImpl scenarioService;
     private final Map<UUID, String> playerNames = new HashMap<>();
 
-    public UltraHardcoreGame(final Plugin plugin, final UltraHardcore ultraHardcore) {
+    public UltraHardcoreGame(
+            final Plugin plugin, final UltraHardcore ultraHardcore, final ScenarioServiceImpl scenarioService) {
         this.plugin = plugin;
         this.ultraHardcore = ultraHardcore;
+        this.scenarioService = scenarioService;
     }
 
     @Override
@@ -69,6 +73,10 @@ public final class UltraHardcoreGame implements Game {
 
     public UltraHardcore ultraHardcore() {
         return this.ultraHardcore;
+    }
+
+    public ScenarioServiceImpl scenarioService() {
+        return this.scenarioService;
     }
 
     public LumenEngine paperEngine() {

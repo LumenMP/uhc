@@ -113,7 +113,13 @@ public final class PlayingPhase extends Phase implements Listener {
         match.timerService().start(new InvincibilityTimer(this.game));
         match.timerService().start(new PvPTimer(this.game));
         match.timerService().start(new BorderTimer(this.game));
+        this.game.scenarioService().startPlaying(match);
         match.broadcast(UltraHardcoreTranslationKeys.BASE_KEY.append("start"));
+    }
+
+    @Override
+    public void onEnd(final Match match) {
+        this.game.scenarioService().stopPlaying();
     }
 
     public boolean revive(final GamePlayer gamePlayer) {

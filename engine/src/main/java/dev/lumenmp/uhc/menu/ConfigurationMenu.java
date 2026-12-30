@@ -9,6 +9,7 @@ import dev.lumenmp.uhc.UltraHardcoreTranslationKeys;
 import dev.lumenmp.uhc.menu.numeric.NumericSetting;
 import dev.lumenmp.uhc.menu.numeric.NumericSettingMenu;
 import dev.lumenmp.uhc.menu.rules.RulesMenu;
+import dev.lumenmp.uhc.menu.scenario.ScenarioMenu;
 import dev.lumenmp.uhc.menu.team.TeamSettingsMenu;
 import dev.lumenmp.uhc.phase.StartingPhase;
 import dev.lumenmp.uhc.phase.WaitingPhase;
@@ -41,11 +42,12 @@ public final class ConfigurationMenu {
                         "# # . . . . . # #",
                         "# . . . s . . . #",
                         ". . . . . . . . .",
-                        ". . . t r . . . .",
+                        "c . . t r . . . .",
                         "# . . . . . . a #",
                         "# # . . g . . # #")
                 .addIngredient('#', MenuIcons.filler(Material.ORANGE_STAINED_GLASS_PANE))
                 .addIngredient('s', NumericSettingMenu.button(this.player, this.slots(), this::open))
+                .addIngredient('c', this.scenariosItem())
                 .addIngredient('t', this.teamsItem())
                 .addIngredient('r', this.rulesItem())
                 .addIngredient('a', this.accessItem())
@@ -74,6 +76,14 @@ public final class ConfigurationMenu {
                 1,
                 3,
                 5);
+    }
+
+    private Item scenariosItem() {
+        return Item.builder()
+                .setItemProvider(MenuIcons.icon(this.player, Material.WRITABLE_BOOK, KEY.append("scenarios"))
+                        .setGlint(true))
+                .addClickHandler(_ -> new ScenarioMenu(this.player, this.game.scenarioService(), this::open).open())
+                .build();
     }
 
     private Item teamsItem() {

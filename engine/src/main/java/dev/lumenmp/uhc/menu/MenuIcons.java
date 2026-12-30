@@ -24,16 +24,25 @@ public final class MenuIcons {
 
     public static ItemBuilder icon(
             final LumenPlayer player, final Material material, final TranslationKey key, final Component... values) {
+        return icon(player, material, key.append("name"), key.append("description"), values);
+    }
+
+    public static ItemBuilder icon(
+            final LumenPlayer player,
+            final Material material,
+            final TranslationKey name,
+            final TranslationKey description,
+            final Component... values) {
         final List<Component> lore = new ArrayList<>();
         lore.add(empty());
         if (values.length > 0) {
             lore.addAll(List.of(values));
             lore.add(empty());
         }
-        lore.add(player.render(key.append("description")));
+        lore.add(player.render(description));
         lore.add(empty());
         return new ItemBuilder(material)
-                .setCustomName(player.render(key.append("name")))
+                .setCustomName(player.render(name))
                 .setLore(lore);
     }
 
