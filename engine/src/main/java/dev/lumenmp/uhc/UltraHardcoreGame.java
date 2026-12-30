@@ -2,7 +2,7 @@ package dev.lumenmp.uhc;
 
 import dev.kurai.i18n4j.TranslationKey;
 import dev.lumenmp.client.profile.Profile;
-import dev.lumenmp.game.World.WorldProvider;
+import dev.lumenmp.game.world.WorldProvider;
 import dev.lumenmp.game.match.Match;
 import dev.lumenmp.game.phase.Phase;
 import dev.lumenmp.game.type.Game;
