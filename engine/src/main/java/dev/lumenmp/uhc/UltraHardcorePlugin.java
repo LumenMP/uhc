@@ -14,6 +14,7 @@ import dev.lumenmp.uhc.scenario.defaults.CutCleanScenario;
 import dev.lumenmp.uhc.scenario.defaults.HasteyBoysScenario;
 import dev.lumenmp.uhc.scenario.defaults.InstantInventoryScenario;
 import dev.lumenmp.uhc.scenario.defaults.NoFallScenario;
+import dev.lumenmp.uhc.scenario.defaults.SafeMinersScenario;
 import dev.lumenmp.uhc.scenario.defaults.TimberScenario;
 import dev.lumenmp.uhc.scenario.defaults.VeinMinerScenario;
 import dev.lumenmp.uhc.whitelist.WhitelistServiceImpl;
@@ -33,6 +34,7 @@ public final class UltraHardcorePlugin extends JavaPlugin {
         scenarioService.registerScenario(new HasteyBoysScenario());
         scenarioService.registerScenario(new InstantInventoryScenario());
         scenarioService.registerScenario(new NoFallScenario());
+        scenarioService.registerScenario(new SafeMinersScenario());
         scenarioService.registerScenario(new TimberScenario(this));
         scenarioService.registerScenario(new VeinMinerScenario(this));
         final var ultraHardcore = new UltraHardcoreImpl(
