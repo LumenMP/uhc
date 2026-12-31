@@ -17,6 +17,7 @@ import dev.lumenmp.uhc.scenario.defaults.InstantInventoryScenario;
 import dev.lumenmp.uhc.scenario.defaults.NoFallScenario;
 import dev.lumenmp.uhc.scenario.defaults.SafeMinersScenario;
 import dev.lumenmp.uhc.scenario.defaults.TimberScenario;
+import dev.lumenmp.uhc.scenario.defaults.TimeBombScenario;
 import dev.lumenmp.uhc.scenario.defaults.VeinMinerScenario;
 import dev.lumenmp.uhc.whitelist.WhitelistServiceImpl;
 import org.bukkit.plugin.ServicePriority;
@@ -38,6 +39,7 @@ public final class UltraHardcorePlugin extends JavaPlugin {
         scenarioService.registerScenario(new NoFallScenario());
         scenarioService.registerScenario(new SafeMinersScenario());
         scenarioService.registerScenario(new TimberScenario(this));
+        scenarioService.registerScenario(new TimeBombScenario(this));
         scenarioService.registerScenario(new VeinMinerScenario(this));
         final var ultraHardcore = new UltraHardcoreImpl(
                 eventService,

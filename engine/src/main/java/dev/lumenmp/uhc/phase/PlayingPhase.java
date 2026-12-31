@@ -198,7 +198,7 @@ public final class PlayingPhase extends Phase implements Listener {
     public void onElimination(final GamePlayerEliminationEvent event) {
         final GamePlayer gamePlayer = event.gamePlayer();
         final LastPosition lastPosition = gamePlayer.component(LastPosition.class);
-        if (lastPosition != null) {
+        if (lastPosition != null && lastPosition.loot() == null) {
             gamePlayer.addComponent(lastPosition.dropContents());
         }
         if (gamePlayer.player() == null) {
