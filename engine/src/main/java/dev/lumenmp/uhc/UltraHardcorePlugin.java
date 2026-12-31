@@ -9,6 +9,7 @@ import dev.lumenmp.uhc.command.WhitelistCommand;
 import dev.lumenmp.uhc.item.ConfigurationItem;
 import dev.lumenmp.uhc.listener.AccessListener;
 import dev.lumenmp.uhc.scenario.ScenarioServiceImpl;
+import dev.lumenmp.uhc.scenario.defaults.CobblestoneOnlyScenario;
 import dev.lumenmp.uhc.scenario.defaults.CutCleanScenario;
 import dev.lumenmp.uhc.scenario.defaults.HasteyBoysScenario;
 import dev.lumenmp.uhc.scenario.defaults.InstantInventoryScenario;
@@ -27,6 +28,7 @@ public final class UltraHardcorePlugin extends JavaPlugin {
         final LumenEngine paperEngine = gameEngine.paperEngine();
         final EventService eventService = paperEngine.eventService(this);
         final var scenarioService = new ScenarioServiceImpl(eventService);
+        scenarioService.registerScenario(new CobblestoneOnlyScenario());
         scenarioService.registerScenario(new CutCleanScenario());
         scenarioService.registerScenario(new HasteyBoysScenario());
         scenarioService.registerScenario(new InstantInventoryScenario());
