@@ -12,6 +12,7 @@ import dev.lumenmp.uhc.scenario.ScenarioServiceImpl;
 import dev.lumenmp.uhc.scenario.defaults.CobblestoneOnlyScenario;
 import dev.lumenmp.uhc.scenario.defaults.CutCleanScenario;
 import dev.lumenmp.uhc.scenario.defaults.HasteyBoysScenario;
+import dev.lumenmp.uhc.scenario.defaults.HorselessScenario;
 import dev.lumenmp.uhc.scenario.defaults.InstantInventoryScenario;
 import dev.lumenmp.uhc.scenario.defaults.NoFallScenario;
 import dev.lumenmp.uhc.scenario.defaults.SafeMinersScenario;
@@ -32,6 +33,7 @@ public final class UltraHardcorePlugin extends JavaPlugin {
         scenarioService.registerScenario(new CobblestoneOnlyScenario());
         scenarioService.registerScenario(new CutCleanScenario());
         scenarioService.registerScenario(new HasteyBoysScenario());
+        scenarioService.registerScenario(new HorselessScenario());
         scenarioService.registerScenario(new InstantInventoryScenario());
         scenarioService.registerScenario(new NoFallScenario());
         scenarioService.registerScenario(new SafeMinersScenario());
