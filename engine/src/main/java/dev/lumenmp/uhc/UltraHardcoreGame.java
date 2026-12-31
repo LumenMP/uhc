@@ -2,10 +2,10 @@ package dev.lumenmp.uhc;
 
 import dev.kurai.i18n4j.TranslationKey;
 import dev.lumenmp.client.profile.Profile;
+import dev.lumenmp.game.type.GameType;
 import dev.lumenmp.game.world.WorldProvider;
 import dev.lumenmp.game.match.Match;
 import dev.lumenmp.game.phase.Phase;
-import dev.lumenmp.game.type.Game;
 import dev.lumenmp.paper.LumenEngine;
 import dev.lumenmp.uhc.phase.PlayingPhase;
 import dev.lumenmp.uhc.phase.StartingPhase;
@@ -25,7 +25,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import static dev.lumenmp.uhc.configuration.BorderConfiguration.INITIAL_SIZE_OPTION;
 
-public final class UltraHardcoreGame implements Game {
+public final class UltraHardcoreGame implements GameType {
 
     private static final int SCATTER_HEIGHT = 200;
     private static final int SCATTER_BORDER_MARGIN = 50;
