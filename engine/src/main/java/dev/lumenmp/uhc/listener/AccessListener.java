@@ -1,19 +1,23 @@
 package dev.lumenmp.uhc.listener;
 
 import dev.lumenmp.client.profile.Profile;
+import dev.lumenmp.game.event.defaults.host.HostUpdateEvent;
 import dev.lumenmp.uhc.UltraHardcoreGame;
 import dev.lumenmp.uhc.UltraHardcoreTranslationKeys;
 import dev.lumenmp.uhc.whitelist.WhitelistService;
 import io.papermc.paper.event.player.PlayerServerFullCheckEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.translation.GlobalTranslator;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 
 import java.util.Locale;
+import java.util.Objects;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 import static dev.lumenmp.uhc.configuration.AccessConfiguration.WHITELIST_OPTION;
 
@@ -46,6 +50,15 @@ public final class AccessListener implements Listener {
                                     .key()),
                             this.locale(event.getUniqueId())));
         }
+    }
+
+    @EventHandler
+    public void onHostUpdate(final HostUpdateEvent event) {
+        Stream.of(event.previousHost(), event.host())
+                .filter(Objects::nonNull)
+                .map(this.game.plugin().getServer()::getPlayer)
+                .filter(Objects::nonNull)
+                .forEach(Player::updateCommands);
     }
 
     private boolean canJoin(final UUID id) {

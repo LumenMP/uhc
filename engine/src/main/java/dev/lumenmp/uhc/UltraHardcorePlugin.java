@@ -6,6 +6,7 @@ import dev.lumenmp.paper.event.EventService;
 import dev.lumenmp.uhc.command.HostCommand;
 import dev.lumenmp.uhc.command.TeamCommand;
 import dev.lumenmp.uhc.command.WhitelistCommand;
+import dev.lumenmp.uhc.command.annotation.RequireHost;
 import dev.lumenmp.uhc.item.ConfigurationItem;
 import dev.lumenmp.uhc.listener.AccessListener;
 import dev.lumenmp.uhc.scenario.ScenarioServiceImpl;
@@ -43,7 +44,13 @@ public final class UltraHardcorePlugin extends JavaPlugin {
         scenarioService.registerScenario(new VeinMinerScenario(this));
         final var ultraHardcore = new UltraHardcoreImpl(
                 eventService,
-                paperEngine.lampBuilder(this).build(),
+                paperEngine
+                        .lampBuilder(this)
+                        .permissionForAnnotation(
+                                RequireHost.class,
+                                _ -> actor -> !actor.isPlayer()
+                                        || gameEngine.hostService().hasHostAccess(actor.uniqueId()))
+                        .build(),
                 gameEngine,
                 scenarioService,
                 new WhitelistServiceImpl());

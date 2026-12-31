@@ -4,6 +4,7 @@ import dev.kurai.i18n4j.TranslationKey;
 import dev.lumenmp.client.profile.Profile;
 import dev.lumenmp.uhc.UltraHardcoreGame;
 import dev.lumenmp.uhc.UltraHardcoreTranslationKeys;
+import dev.lumenmp.uhc.command.annotation.RequireHost;
 import dev.lumenmp.uhc.menu.whitelist.WhitelistMenu;
 import dev.lumenmp.uhc.whitelist.WhitelistService;
 import dev.lumenmp.uhc.whitelist.WhitelistSource;
@@ -21,6 +22,7 @@ import java.util.regex.Pattern;
 
 import static net.kyori.adventure.text.Component.text;
 
+@RequireHost
 @Command({"whitelist", "wl"})
 public final class WhitelistCommand {
 
@@ -42,10 +44,6 @@ public final class WhitelistCommand {
 
     @Subcommand("add")
     public void add(final CommandSender sender, final Profile[] players) {
-        if (!this.hasHostAccess(sender)) {
-            return;
-        }
-
         final UUID executor = sender instanceof final Player player ? player.getUniqueId() : null;
         for (final Profile target : players) {
             final boolean added =
@@ -56,10 +54,6 @@ public final class WhitelistCommand {
 
     @Subcommand("remove")
     public void remove(final CommandSender sender, final Profile[] players) {
-        if (!this.hasHostAccess(sender)) {
-            return;
-        }
-
         for (final Profile target : players) {
             final boolean removed = this.whitelistService.unwhitelist(target.id());
             this.send(sender, KEY.append("remove").append(removed ? "success" : "unchanged"), text(target.name()));
@@ -68,25 +62,17 @@ public final class WhitelistCommand {
 
     @Subcommand("clear")
     public void clear(final CommandSender sender) {
-        if (this.hasHostAccess(sender)) {
-            this.whitelistService.clear();
-            this.send(sender, KEY.append("clear"));
-        }
+        this.whitelistService.clear();
+        this.send(sender, KEY.append("clear"));
     }
 
     @Subcommand("list")
     public void list(final Player sender) {
-        if (this.hasHostAccess(sender)) {
-            new WhitelistMenu(this.game.paperEngine().player(sender), this.game, this.whitelistService).open();
-        }
+        new WhitelistMenu(this.game.paperEngine().player(sender), this.game, this.whitelistService).open();
     }
 
     @Subcommand("setup")
     public void setup(final CommandSender sender, final String code) {
-        if (!this.hasHostAccess(sender)) {
-            return;
-        }
-
         final String token = System.getenv(HOST_MC_TOKEN_VARIABLE);
         if (token == null || token.isBlank()) {
             this.send(sender, KEY.append("setup").append("unavailable"));
@@ -103,14 +89,6 @@ public final class WhitelistCommand {
         this.hostMcTask = new HostMcWhitelistTask(this.game, this.whitelistService, HOST_MC_URL, token, code);
         this.hostMcTask.runTaskTimerAsynchronously(this.game.plugin(), 0, HOST_MC_PERIOD_TICKS);
         this.send(sender, KEY.append("setup").append("success"));
-    }
-
-    private boolean hasHostAccess(final CommandSender sender) {
-        if (sender instanceof final Player player && !this.game.hasHostAccess(player.getUniqueId())) {
-            this.send(sender, UltraHardcoreTranslationKeys.COMMAND_KEY.append("host.denied"));
-            return false;
-        }
-        return true;
     }
 
     private void send(final CommandSender sender, final TranslationKey key, final ComponentLike... args) {
